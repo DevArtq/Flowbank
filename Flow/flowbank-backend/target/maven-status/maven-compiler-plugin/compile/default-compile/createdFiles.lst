@@ -1,0 +1,9 @@
+com\flowbank\backend\controller\AuthController.class
+com\flowbank\backend\service\UsuarioService.class
+com\flowbank\backend\dto\UsuarioResponse.class
+com\flowbank\backend\dto\LoginRequest.class
+com\flowbank\backend\model\Usuario.class
+com\flowbank\backend\repository\UsuarioRepository.class
+com\flowbank\backend\dto\RegisterRequest.class
+com\flowbank\backend\FlowbankBackendApplication.class
+com\flowbank\backend\config\SecurityConfig.class

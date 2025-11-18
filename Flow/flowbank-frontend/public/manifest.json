@@ -1,0 +1,42 @@
+{
+  "name": "FlowBank - Seu Banco Digital",
+  "short_name": "FlowBank",
+  "description": "Aplicação bancária moderna com suporte a Pix e gestão de transações",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#0b5cff",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["finance"],
+  "shortcuts": [
+    {
+      "name": "Fazer Pix",
+      "short_name": "Pix",
+      "description": "Envie Pix rapidamente",
+      "url": "/pix",
+      "icons": [{"src": "/icons/icon-192.png", "sizes": "192x192"}]
+    },
+    {
+      "name": "Ver Extrato",
+      "short_name": "Extrato",
+      "description": "Veja todas as suas transações",
+      "url": "/statement",
+      "icons": [{"src": "/icons/icon-192.png", "sizes": "192x192"}]
+    }
+  ]
+}

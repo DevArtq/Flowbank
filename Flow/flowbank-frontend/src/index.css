@@ -1,0 +1,148 @@
+/* flowbank-frontend/src/index.css */
+:root{
+  --bg: #f4f7fb;
+  --card: #ffffff;
+  --accent: #0b5cff;
+  --muted: #6b7280;
+  --success: #10b981;
+  --danger: #ef4444;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  color:#0f172a;
+}
+
+.app{
+  max-width:1100px;
+  margin:20px auto;
+  padding:16px;
+}
+
+.brand{
+  display:flex;align-items:center;gap:8px;font-weight:700;color:var(--accent);
+}
+.nav a{padding:8px 12px;border-radius:8px;text-decoration:none;color:inherit}
+/* Nav */
+nav.app-nav{background:#fff;border-bottom:1px solid #eef2f5}
+nav.app-nav .container{display:flex;align-items:center;justify-content:space-between}
+nav .brand{display:flex;align-items:center;gap:12px;font-weight:600;color:#0b5cff}
+nav .brand img{width:36px;height:36px;border-radius:8px}
+nav .links a{margin-left:18px;color:#374151;text-decoration:none}
+
+/* Card */
+.card{background:#fff;border-radius:12px;padding:22px;border:1px solid #e9eef2}
+.card.rounded-hero{border-radius:14px;padding:28px;color:#fff;background:linear-gradient(90deg,#0fd4c9,#8b5cf6)}
+
+/* Login / Register */
+.auth-wrap{min-height:90vh;display:flex;align-items:center;justify-content:center;padding:48px}
+.auth-box{background:linear-gradient(180deg,#ffffff,#ffffff);width:440px;border-radius:16px;padding:36px;box-shadow:0 20px 40px rgba(2,6,23,0.08);}
+.logo-circle{width:64px;height:64px;border-radius:12px;background:linear-gradient(180deg,#09d6c2,#0fb5ff);display:flex;align-items:center;justify-content:center;margin:0 auto 12px}
+.logo-circle svg{width:28px;height:28px;fill:#fff}
+.auth-title{text-align:center;margin:6px 0 2px;font-size:22px;font-weight:700}
+.auth-sub{color:#6b7280;text-align:center;margin-bottom:18px}
+.form-group{margin-bottom:14px}
+.form-input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid #e6eef2;background:#f7fafb}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 18px;border-radius:12px;border:0;cursor:pointer}
+.btn-primary{background:linear-gradient(90deg,#00d2c6,#00a3ff);color:#fff;font-weight:600}
+.muted{color:#6b7280;font-size:14px}
+
+/* Dashboard */
+.hero{margin:24px 0}
+.hero .card{padding:26px;border-radius:14px}
+.balance-amount{font-size:36px;font-weight:800;margin:8px 0}
+.transactions{margin-top:18px}
+.tx-item{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-radius:10px;background:#fbfdff;border:1px solid #f1f5f9;margin-bottom:10px}
+.tx-info{display:flex;gap:12px;align-items:center}
+.tx-meta{color:#6b7280;font-size:13px}
+.tx-amount{font-weight:700;color:#ef4444}
+
+/* Forms for profile and pix */
+.form-row{margin-bottom:14px}
+.label{display:block;margin-bottom:8px;font-weight:600}
+.input{width:100%;padding:12px 14px;border-radius:10px;border:1px solid #e6eef2;background:#f7fafb}
+.btn-danger{background:#ef4444;color:#fff}
+.btn-save{background:linear-gradient(90deg,#00d2c6,#00a3ff);color:#fff}
+
+/* small utilities */
+.space-between{display:flex;justify-content:space-between;align-items:center}
+.muted-small{color:#94a3b8;font-size:13px}
+.nav a.active{background:rgba(11,92,255,0.12);}
+
+/* cards */
+.card{
+  background:var(--card);
+  border-radius:12px;
+  box-shadow:0 1px 2px rgba(16,24,40,0.04);
+  padding:16px;
+}
+
+/* form */
+.form{display:grid;gap:10px}
+.input{padding:10px;border-radius:8px;border:1px solid #e6e9ee}
+.row{display:flex;gap:10px}
+.btn{
+  background:var(--accent);
+  color:white;
+  border:none;padding:10px 14px;border-radius:8px;cursor:pointer;
+}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid rgba(11,92,255,0.12)}
+
+/* responsive */
+.grid{
+  display:grid;
+  grid-template-columns:1fr 360px;
+  gap:16px;
+}
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr}
+}
+.tx-list{max-height:320px;overflow:auto}
+.tx{display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid #f1f5f9}
+.small{font-size:12px;color:var(--muted)}
+.center{display:flex;align-items:center;justify-content:center}
+
+/* Mobile/nav helpers - added for responsive behavior */
+.mobile-menu-button{display:none;align-items:center;gap:8px;background:transparent;border:1px solid rgba(11,92,255,0.12);padding:8px 10px;border-radius:8px;cursor:pointer}
+.links{display:flex;align-items:center;gap:12px}
+
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr}
+}
+
+@media (max-width:640px){
+  nav.app-nav .container{flex-direction:column;align-items:flex-start;gap:8px;padding:12px}
+  /* make cards fluid on small screens */
+  .card{width:100%;max-width:100%}
+  .mobile-menu-button{display:inline-flex}
+  .links{display:none;width:100%}
+  .links.open{display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center}
+  /* slide the mobile menu button to the left when open */
+  .mobile-menu-button{transition:transform .28s ease, left .28s ease}
+  .mobile-menu-button.open{position:absolute;left:12px;top:12px;transform:translateX(-8px)}
+  /* center the link items horizontally when menu is open */
+  .links.open a, .links.open .nav-link{display:inline-flex;justify-content:center}
+  .brand{font-size:18px}
+  .auth-box{width:100%;padding:20px}
+  .card{padding:14px}
+  .balance-amount{font-size:28px}
+  .hero .card{padding:18px}
+}
+
+@media (max-width:420px){
+  .brand{font-size:16px}
+  .btn{padding:10px 12px}
+  .auth-box{padding:16px}
+}
+
+/* PIX CTA specific styles to avoid overflow on small screens */
+.pix-cta{min-width:180px}
+@media (max-width:640px){
+  .pix-cta{min-width:unset;width:100%;padding:12px 14px;border-radius:10px;font-size:16px}
+}
