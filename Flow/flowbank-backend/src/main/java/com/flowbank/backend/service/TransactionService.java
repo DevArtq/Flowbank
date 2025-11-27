@@ -29,25 +29,24 @@ public class TransactionService {
     }
 
     public Transaction saveTransaction(Transaction transaction) {
-        logger.info("Salvando transação no banco de dados: {}", transaction);
-        // Atualiza saldo do usuário
+
         Optional<Usuario> usuarioOpt = usuarioRepository.findByEmail(transaction.getUserEmail());
-        if (usuarioOpt.isPresent()) {
-            Usuario usuario = usuarioOpt.get();
-            BigDecimal saldoAtual = usuario.getBalance();
-            BigDecimal valor = BigDecimal.valueOf(transaction.getAmount());
-            // Se for saída, subtrai; se for entrada, soma
-            if ("saida".equalsIgnoreCase(transaction.getType()) || "pix".equalsIgnoreCase(transaction.getType())) {
-                saldoAtual = saldoAtual.subtract(valor);
-            } else {
-                saldoAtual = saldoAtual.add(valor);
-            }
-            usuario.setBalance(saldoAtual);
-            usuarioRepository.save(usuario);
+        if (usuarioOpt.isEmpty()) {
+            throw new IllegalArgumentException("Usuário não encontrado");
         }
-        Transaction savedTransaction = transactionRepository.save(transaction);
-        logger.info("Transação salva com sucesso: {}", savedTransaction);
-        return savedTransaction;
+
+        Usuario usuario = usuarioOpt.get();
+
+        BigDecimal saldoAtual = usuario.getBalance() == null ? BigDecimal.ZERO : usuario.getBalance();
+        BigDecimal valor = transaction.getAmount();
+
+        
+        saldoAtual = saldoAtual.add(valor);
+
+        usuario.setBalance(saldoAtual);
+        usuarioRepository.save(usuario);
+
+        return transactionRepository.save(transaction);
     }
 
     public List<Transaction> getTransactionsByUserEmail(String userEmail) {
@@ -55,10 +54,8 @@ public class TransactionService {
     }
 
     public BigDecimal getUserBalance(String userEmail) {
-        Optional<Usuario> usuarioOpt = usuarioRepository.findByEmail(userEmail);
-        if (usuarioOpt.isPresent()) {
-            return usuarioOpt.get().getBalance();
-        }
-        return BigDecimal.ZERO;
+        return usuarioRepository.findByEmail(userEmail)
+                .map(Usuario::getBalance)
+                .orElse(BigDecimal.ZERO);
     }
 }

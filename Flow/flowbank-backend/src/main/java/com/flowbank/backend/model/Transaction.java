@@ -1,7 +1,9 @@
 package com.flowbank.backend.model;
 
 import jakarta.persistence.*;
-import java.time.LocalDateTime;
+import java.time.OffsetDateTime;
+import java.time.ZoneOffset;
+import java.math.BigDecimal;
 
 @Entity
 @Table(name = "transactions")
@@ -20,80 +22,50 @@ public class Transaction {
     @Column(nullable = false)
     private String type;
 
-    @Column(nullable = false)
-    private Double amount;
+    @Column(nullable = false, precision = 19, scale = 2)
+    private BigDecimal amount;
 
+    // ⬇️ AGORA COM FUSO HORÁRIO UTC-3
     @Column(nullable = false)
-    private LocalDateTime date;
+    private OffsetDateTime date;
 
     private String note;
 
     @Column(name = "created_at", nullable = false, updatable = false)
-    private LocalDateTime createdAt;
+    private OffsetDateTime createdAt;
 
     @PrePersist
     protected void onCreate() {
-        this.createdAt = LocalDateTime.now();
+        
+        this.createdAt = OffsetDateTime.now(ZoneOffset.of("-03:00"));
+
+        
+        if (this.date == null) {
+            this.date = OffsetDateTime.now(ZoneOffset.of("-03:00"));
+        }
     }
 
-    // Getters and Setters
-    public Long getId() {
-        return id;
-    }
+    // Getters e Setters
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+    public String getUserEmail() { return userEmail; }
+    public void setUserEmail(String userEmail) { this.userEmail = userEmail; }
 
-    public String getUserEmail() {
-        return userEmail;
-    }
+    public String getTitle() { return title; }
+    public void setTitle(String title) { this.title = title; }
 
-    public void setUserEmail(String userEmail) {
-        this.userEmail = userEmail;
-    }
+    public String getType() { return type; }
+    public void setType(String type) { this.type = type; }
 
-    public String getTitle() {
-        return title;
-    }
+    public BigDecimal getAmount() { return amount; }
+    public void setAmount(BigDecimal amount) { this.amount = amount; }
 
-    public void setTitle(String title) {
-        this.title = title;
-    }
+    public OffsetDateTime getDate() { return date; }
+    public void setDate(OffsetDateTime date) { this.date = date; }
 
-    public String getType() {
-        return type;
-    }
+    public String getNote() { return note; }
+    public void setNote(String note) { this.note = note; }
 
-    public void setType(String type) {
-        this.type = type;
-    }
-
-    public Double getAmount() {
-        return amount;
-    }
-
-    public void setAmount(Double amount) {
-        this.amount = amount;
-    }
-
-    public LocalDateTime getDate() {
-        return date;
-    }
-
-    public void setDate(LocalDateTime date) {
-        this.date = date;
-    }
-
-    public String getNote() {
-        return note;
-    }
-
-    public void setNote(String note) {
-        this.note = note;
-    }
-
-    public LocalDateTime getCreatedAt() {
-        return createdAt;
-    }
+    public OffsetDateTime getCreatedAt() { return createdAt; }
 }

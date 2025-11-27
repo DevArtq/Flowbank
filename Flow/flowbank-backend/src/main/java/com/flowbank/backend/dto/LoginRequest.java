@@ -4,6 +4,7 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 
 public class LoginRequest {
+
     @NotBlank
     @Email
     private String email;
@@ -11,6 +12,7 @@ public class LoginRequest {
     @NotBlank
     private String senha;
 
+    // getters / setters
     public String getEmail() { return email; }
     public void setEmail(String email) { this.email = email; }
 

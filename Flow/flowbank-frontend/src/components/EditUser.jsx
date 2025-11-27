@@ -1,15 +1,15 @@
-// flowbank-frontend/src/components/EditUser.jsx
+
 import React, { useState, useEffect } from 'react'
 import NavBar from './NavBar'
 import { loadSession, clearSession, saveSession } from '../utils/storage'
 import { useNavigate } from 'react-router-dom'
 import { atualizarUsuario, deletarUsuario } from '../utils/api'
 
-// helper: convert ISO datetimes to YYYY-MM-DD, pass through if already in that form
+
 const toInputDate = (d) => {
   if (!d) return ''
   if (/^\d{4}-\d{2}-\d{2}$/.test(d)) return d
-  // try parse ISO or other date strings
+  
   const dt = new Date(d)
   if (Number.isNaN(dt.getTime())) return ''
   const yyyy = dt.getFullYear()
@@ -26,7 +26,7 @@ export default function EditUser(){
   const [loading, setLoading] = useState(false)
   const [err, setErr] = useState('')
 
-  // Listen for storage changes (other tabs/windows) and update session/form once
+  
   useEffect(() => {
     const handler = () => {
       const s = loadSession()
@@ -47,7 +47,7 @@ export default function EditUser(){
       telefone: form.telefone
     }
 
-    // Incluir senha somente se o usuário informou uma nova senha
+    
     if (form.senha && String(form.senha).trim() !== '') {
       updates.senha = form.senha
     }
@@ -99,7 +99,7 @@ export default function EditUser(){
               value={form.telefone || ''}
               onChange={e=>setForm({...form,telefone:e.target.value})}
               onBlur={e => {
-                // if user clears the telefone and leaves the field, restore the stored telefone
+                
                 if (!e.target.value || String(e.target.value).trim() === '') {
                   setForm(prev => ({...prev, telefone: sess?.telefone || ''}))
                 }

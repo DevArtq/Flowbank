@@ -1,4 +1,4 @@
-// flowbank-frontend/src/components/DashboardWidget.jsx
+
 import React, { useEffect, useState } from 'react'
 import { getRates } from '../utils/api'
 

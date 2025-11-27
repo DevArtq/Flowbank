@@ -10,13 +10,13 @@ createRoot(document.getElementById('root')).render(
   </BrowserRouter>
 );
 
-// register service worker for PWA
+
 if('serviceWorker' in navigator){
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('/service-worker.js')
       .then(reg => {
         console.log('✓ Service Worker registrado');
-        // verificar atualizações a cada 1 hora
+        
         setInterval(() => reg.update(), 3600000);
       })
       .catch(err => {

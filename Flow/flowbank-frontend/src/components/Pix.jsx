@@ -1,4 +1,4 @@
-// flowbank-frontend/src/components/Pix.jsx
+
 import React, { useState } from 'react'
 import NavBar from './NavBar'
 import { loadSession, saveSession } from '../utils/storage'
@@ -21,11 +21,11 @@ export default function Pix(){
     if(Number.isNaN(val) || val <= 0){ setErr('Valor inválido'); return }
     if(val > Number(user.balance)){ setErr('Saldo insuficiente'); return }
 
-    // create pix transaction and send to server (server will persist per-user and update balance)
+    
     const txOut = {
       user_email: user.email,
       title: `Pix para ${toName || cpf}`,
-      type: 'Pix',
+      type: 'pix',
       amount: -val,
       date: new Date().toISOString(),
       note

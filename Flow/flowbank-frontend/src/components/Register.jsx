@@ -20,21 +20,21 @@ export default function Register(){
     setLoading(true)
     setErr('')
     
-    // basic CPF validation: 11 digits
+    
     const cpfDigits = (cpf || '').replace(/\D/g,'')
     if(cpfDigits.length !== 11){
       setErr('CPF inválido. Informe 11 dígitos.')
       setLoading(false)
       return
     }
-    // basic phone validation: at least 10 digits (DDD + number)
+    
     const phoneDigits = (phone || '').replace(/\D/g,'')
     if(phoneDigits.length < 10){
       setErr('Telefone inválido. Informe o DDD e o número (mínimo 10 dígitos).')
       setLoading(false)
       return
     }
-    // age validation: must be 18+
+    
     if(!dob){
       setErr('Informe a data de nascimento.')
       setLoading(false)
@@ -58,7 +58,7 @@ export default function Register(){
       return
     }
 
-    // Preparar dados no formato esperado pelo backend
+    
     const userData = {
       nome: name,
       email: email,

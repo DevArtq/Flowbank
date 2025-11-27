@@ -1,4 +1,4 @@
-// flowbank-frontend/src/components/NavBar.jsx
+
 import React, { useState } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
 import { clearSession, loadSession } from '../utils/storage'
@@ -12,13 +12,13 @@ export default function NavBar(){
     nav('/login')
   }
 
-  // estilo base para links (borda azul). Quando ativo, será preenchido em verde.
+  
   const linkStyle = ({isActive}) => ({
     display: 'inline-block',
     padding: '8px 12px',
     borderRadius: 10,
-    border: isActive ? '2px solid #10b981' : '2px solid #0b5cff', // verde ativo / azul default
-    background: isActive ? '#10b981' : 'transparent',          // preenchimento verde quando ativo
+    border: isActive ? '2px solid #10b981' : '2px solid #0b5cff', 
+    background: isActive ? '#10b981' : 'transparent',          
     color: isActive ? '#ffffff' : 'inherit',
     textDecoration: 'none',
     fontWeight: 600,

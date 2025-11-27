@@ -1,4 +1,5 @@
-// flowbank-frontend/src/utils/api.js
+import { loadSession } from './storage'
+
 const API_URL = 'http://localhost:8080/api'
 
 // Exchange rates
@@ -44,11 +45,10 @@ export async function loginUsuario(email, senha) {
     return { success: false, error: err.message }
   }
 }
-// Remove código duplicado/inválido após loginUsuario
 
-export async function atualizarUsuario(emal, updates) {
+export async function atualizarUsuario(email, updates) {
   try {
-    const res = await fetch(`${API_URL}/users/${encodeURIComponent(emal)}`, {
+    const res = await fetch(`${API_URL}/users/${encodeURIComponent(email)}`, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(updates)
@@ -61,9 +61,9 @@ export async function atualizarUsuario(emal, updates) {
   }
 }
 
-export async function deletarUsuario(emal) {
+export async function deletarUsuario(email) {
   try {
-    const res = await fetch(`${API_URL}/users/${encodeURIComponent(emal)}`, {
+    const res = await fetch(`${API_URL}/users/${encodeURIComponent(email)}`, {
       method: 'DELETE'
     })
     const data = await res.json()
@@ -74,17 +74,26 @@ export async function deletarUsuario(emal) {
   }
 }
 
-// Transactions API - persistidas por usuário no servidor
-export async function criarTransacao(tx) {
+// ✔️ PIX — versão correta (UNICA)
+export async function criarTransacao(transactionData) {
   try {
-    const res = await fetch(`${API_URL}/transactions`, {
+    const session = loadSession()
+    const headers = { 
+      'Content-Type': 'application/json',
+      'X-User-Email': session?.email
+    }
+
+    const res = await fetch(`${API_URL}/transactions/pix`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(tx)
+      mode: 'cors',
+      headers,
+      body: JSON.stringify(transactionData)
     })
+
     const data = await res.json()
-    if (!res.ok) throw new Error(data.error || 'Erro ao criar transação')
-    return { success: true, tx: data.tx, updatedBalance: data.updatedBalance }
+    if (!res.ok) throw new Error(data.error || 'Erro ao criar transação Pix')
+    
+    return { success: true, updatedBalance: data.updatedBalance }
   } catch (err) {
     return { success: false, error: err.message }
   }
@@ -92,44 +101,38 @@ export async function criarTransacao(tx) {
 
 export async function listarTransacoes() {
   try {
+    const session = loadSession()
+    const headers = { 'Content-Type': 'application/json' }
+    if (session && session.email) headers['X-User-Email'] = session.email
+
     const res = await fetch(`${API_URL}/transactions/me`, {
       method: 'GET',
-      credentials: 'include',
-      headers: { 'Content-Type': 'application/json' }
+      headers
     });
+
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Erro ao listar transações');
+
     return { success: true, txs: data };
   } catch (err) {
     return { success: false, error: err.message };
   }
 }
 
-// Transações Pix
-export async function criarTransacaoPix(transactionData) {
-  try {
-    const res = await fetch('http://localhost:8080/api/transactions/pix', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(transactionData)
-    })
-    const data = await res.json()
-    if (!res.ok) throw new Error(data.error || 'Erro ao criar transação Pix')
-    return { success: true, transaction: data }
-  } catch (err) {
-    return { success: false, error: err.message }
-  }
-}
-
 export async function buscarExtratoUsuario() {
   try {
+    const session = loadSession()
+    const headers = { 'Content-Type': 'application/json' }
+    if (session && session.email) headers['X-User-Email'] = session.email
+
     const res = await fetch(`${API_URL}/transactions/me`, {
       method: 'GET',
-      credentials: 'include',
-      headers: { 'Content-Type': 'application/json' }
+      headers
     });
+
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || 'Erro ao buscar extrato');
+
     return { success: true, transactions: data };
   } catch (err) {
     return { success: false, error: err.message };

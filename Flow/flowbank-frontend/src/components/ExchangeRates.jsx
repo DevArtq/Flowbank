@@ -35,7 +35,7 @@ export default function ExchangeRates(){
     }
   }
 
-  // calcula o valor convertido (entrada é NA MOEDA estrangeira)
+  
   const convertValue = (rate) => {
     const val = parseFloat(inputValue)
     if (Number.isNaN(val) || val <= 0) return '0,00'
